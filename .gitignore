@@ -224,3 +224,5 @@ __marimo__/
 .idea/
 __pycache__/
 *.pyc
+odoo.conf
+*.confodoo.conf
