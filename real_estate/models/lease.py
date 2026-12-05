@@ -4,7 +4,7 @@ class Lease(models.Model):
     _name = 'real_estate.lease'
     _description = 'Property Lease Agreement'
     
-    name = fields.Char(string='Lease Reference', required=True, readonly=True, default='New')
+    name = fields.Char(string='Lease Reference', required=True, readonly=True, default='New') 
     property_id = fields.Many2one(
         'real_estate.property',
         string='Property',

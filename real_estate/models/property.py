@@ -17,3 +17,4 @@ class Property(models.Model):
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
+    
