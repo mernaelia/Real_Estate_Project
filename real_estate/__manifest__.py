@@ -5,7 +5,7 @@
     'summary': "Short (1 phrase/line) summary of the module's purpose",
 
     'description': """
-Long description of module's purpose
+    Long description of module's purpose
     """,
 
     'author': "My Company",
@@ -21,9 +21,12 @@ Long description of module's purpose
     'depends': ['base', 'crm'],  # Add 'crm' alongside your existing dependencies
     # always loaded
     'data': [
-        # 'security/ir.model.access.csv',
+        'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
+        'views/property_views.xml',
+        'views/menu.xml',  # Add this line to include the menu_views.xml file
+       
     ],
     # only loaded in demonstration mode
     'demo': [
