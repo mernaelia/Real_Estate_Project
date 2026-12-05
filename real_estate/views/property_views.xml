@@ -6,26 +6,120 @@
         <field name="model">real_estate.property</field>
         <field name="arch" type="xml">
             <tree string="Properties">
-                <field name="name"/>
-                <field name="property_type"/>
-                <field name="description"/>
-                <field name="price"/>
-                <field name="bedrooms"/>
-                <field name="available"/>
+                <field name="name" optional="show"/>
+                <field name="property_type" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="price" optional="show"/>
+                <field name="bedrooms" optional="show"/>
+                <field name="available" optional="show"/>
                 <field name="square_feet"/>
             </tree>
         </field>
     </record>
 
+    <!-- Property Form View -->
+<record id="view_property_form" model="ir.ui.view">
+    <field name="name">real_estate.property.form</field>
+    <field name="model">real_estate.property</field>
+    <field name="arch" type="xml">
+        <form string="Property">
+            <sheet>
+                <div class="oe_title">
+                    <h1>
+                        <field name="name" placeholder="Property Name"/>
+                    </h1>
+                </div>
+                <group string="Property Details">
+                    <group>
+                        <field name="property_type"/>
+                        <field name="available"/>
+                        <field name="square_feet"/>
+                    </group>
+                    <group>
+                        <field name="price"/>
+                        <field name="bedrooms"/>
+                        <field name="agent_id"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Description">
+                        <field name="description"/>
+                    </page>
+                </notebook>
+            </sheet>
+        </form>
+    </field>
+</record>
+
     <!-- Property Action (Links views together) -->
     <record id="action_property" model="ir.actions.act_window">
         <field name="name">Properties</field>
         <field name="res_model">real_estate.property</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">tree,kanban,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">
                 Create your first property
             </p>
+        </field>
+    </record>
+
+    <!-- Property Kanban View -->
+    <record id="view_property_kanban" model="ir.ui.view">
+        <field name="name">real_estate.property.kanban</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="property_type"/>
+                <field name="price"/>
+                <field name="bedrooms"/>
+                <field name="available"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
+                                <div class="mt-1">
+                                    <field name="property_type"/>
+                                </div>
+                                <div class="text-muted mt-1">
+                                    Monthly Rent: <field name="price"/>
+                                </div>
+                                <div class="text-muted mt-1">
+                                    Bedrooms: <field name="bedrooms"/>
+                                </div>
+                                <div class="text-muted mt-1">
+                                    Available: <field name="available"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Property Search View -->
+    <record id="view_property_search" model="ir.ui.view">
+        <field name="name">real_estate.property.search</field>
+        <field name="model">real_estate.property</field>
+        <field name="arch" type="xml">
+            <search string="Search Properties">
+                <field name="name"/>
+                <field name="property_type"/>
+                <field name="price"/>
+                <field name="bedrooms"/>
+                <separator/>
+                <filter string="Available" name="available" domain="[('available', '=', True)]"/>
+                <filter string="Unavailable" name="unavailable" domain="[('available', '=', False)]"/>
+                <separator/>
+                <group expand="0" string="Group By">
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'property_type'}"/>
+                    <filter string="Availability" name="group_by_availability" context="{'group_by': 'available'}"/>
+                </group>                
+            </search>
         </field>
     </record>
 </odoo>

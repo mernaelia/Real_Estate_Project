@@ -25,8 +25,9 @@
         'views/views.xml',
         'views/templates.xml',
         'views/property_views.xml',
+        'views/tenant_views.xml',  # Add this line to include the tenant_views.xml file
         'views/menu.xml',  # Add this line to include the menu_views.xml file
-       
+        
     ],
     # only loaded in demonstration mode
     'demo': [
