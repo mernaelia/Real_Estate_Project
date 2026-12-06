@@ -10,10 +10,9 @@ class ResPartner(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True)
     phone = fields.Char(required=True)
-
+    is_tenant = fields.Boolean(string='Is Tenant')
     def toggle_active(self):
         res = super().toggle_active()
         for rec in self:
                 rec.write({'comment': 'restored'})
         return res
-    

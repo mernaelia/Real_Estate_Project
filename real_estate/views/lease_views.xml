@@ -35,6 +35,13 @@
         <field name="model">real_estate.lease</field>
         <field name="arch" type="xml">
             <form string="Lease">
+            <header>
+                <field name="state" widget="statusbar"/>
+                <button name="active" string="Active" type="object" class="oe_highlight" invisible="state == 'active'"/>
+                <button name="mark_draft" string="Make Draft" type="object" class="oe_highlight" invisible="state == 'draft'"/>
+                <button name="mark_at_risk" string="Mark as At Risk" type="object" class="oe_highlight" invisible="state == 'at_risk'"/>
+                <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+            </header>
                 <sheet>
                     <div class="oe_title">
                         <h1>
@@ -57,6 +64,11 @@
                             <field name="deposit_paid"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>

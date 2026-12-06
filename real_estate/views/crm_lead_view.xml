@@ -8,10 +8,15 @@
             <xpath expr="//field[@name='user_id']" position="before">
                 <field name="property_type"/>
             </xpath>     
-                  <xpath expr="//field[@name='user_id']" position="attributes">
+                <xpath expr="//field[@name='user_id']" position="attributes">
                 <attribute name="string">sales man</attribute>
+                <attribute name="required">1</attribute>
             </xpath> 
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="readonly">1</attribute>
+                </xpath>
         </field>
+
     </record>
 
 </odoo>

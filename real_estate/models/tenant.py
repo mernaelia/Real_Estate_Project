@@ -16,3 +16,9 @@ class Tenant(models.Model):
     notes = fields.Text(string='Notes')
     active = fields.Boolean(string='Active', default=True)
 
+    def get_tenant_name(self):
+        for record in self:
+            if (record.active is True):
+                record.write({'notes': "Active"})
+            else:
+                record.write({'notes': record.name })

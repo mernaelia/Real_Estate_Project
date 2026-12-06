@@ -23,3 +23,31 @@ class Lease(models.Model):
     end_date = fields.Date(string='End Date', required=True)
     monthly_rent = fields.Float(string='Monthly Rent', required=True)
     deposit_paid = fields.Float(string='Deposit Paid')
+    notes = fields.Text(string='Notes')
+
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('active', 'Active'),
+        ('at_risk', 'At Risk'),
+        ('expired', 'Expired'),
+        ('cancelled', 'Cancelled'),
+    ], string='Status', default='draft', required=True)
+
+    def active(self):
+        """Mark lease as active"""
+        for record in self:
+            record.write({'state': 'active'})
+
+    def mark_draft(self):
+        """Mark lease as draft"""
+        for record in self:
+            record.write({'state': 'draft'})
+            
+    def mark_at_risk(self):
+        """Mark lease as at risk"""
+        for record in self:
+            record.write({'state': 'at_risk'})        
+
+    def get_tenant_name(self):
+        for record in self:
+            record.notes = record.tenant_id.name
