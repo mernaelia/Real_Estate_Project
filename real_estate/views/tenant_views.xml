@@ -41,6 +41,9 @@
                             <field name="mobile"/>
                             <field name="city"/>
                         </group>
+                        <group>
+                            <field name="property_type"/>   
+                        </group>
                     </group>
                     <group string="Personal Details">
                         <group>

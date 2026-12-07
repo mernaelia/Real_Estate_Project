@@ -1,6 +1,4 @@
 <odoo>
-
-
     <!-- Lease List View (Tree) -->
     <record id="view_lease_tree" model="ir.ui.view">
         <field name="name">real_estate.lease.tree</field>
@@ -133,31 +131,4 @@
             </kanban>
         </field>
     </record>   
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 </odoo>

@@ -18,6 +18,7 @@
             </xpath>
         </field>
     </record>
+
     <record id="partner_view_search_inherit" model="ir.ui.view">
         <field name="name">res.partner.search.inherit.is_tenant</field>
         <field name="model">res.partner</field>
@@ -28,5 +29,4 @@
             </xpath>
         </field>
     </record>
-
 </odoo>

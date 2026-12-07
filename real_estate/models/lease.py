@@ -50,4 +50,5 @@ class Lease(models.Model):
 
     def get_tenant_name(self):
         for record in self:
-            record.notes = record.tenant_id.name
+            record.write({'notes': record.tenant_id.name}) 
+

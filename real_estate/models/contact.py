@@ -16,3 +16,4 @@ class ResPartner(models.Model):
         for rec in self:
                 rec.write({'comment': 'restored'})
         return res
+
