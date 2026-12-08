@@ -1,6 +1,7 @@
 from odoo import models, fields
-
+from odoo.exceptions import UserError
 class CrmLead(models.Model):
+
     _inherit = 'crm.lead'
 
     property_type = fields.Selection([
@@ -29,3 +30,11 @@ class CrmLead(models.Model):
         })
         self.is_tenant_created = True
         return tenant
+    def write(self, vals):        
+        if vals.get('expected_revenue') > 5000:
+            vals['description'] = f"Expected Revenue: {vals['expected_revenue']}"
+        else:
+            raise UserError("Expected Revenue must be greater than 5000")
+        print("self.expected_revenue:", self.expected_revenue)
+        print("vals.expected_revenue:", vals.get('expected_revenue'))
+        return super(CrmLead, self).write(vals)

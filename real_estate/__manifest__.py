@@ -18,7 +18,7 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'crm'],  # Add 'crm' alongside your existing dependencies
+    'depends': ['base', 'crm', 'mail'],  # Add 'crm' and 'mail' alongside your existing dependencies
     # always loaded
     'data': [
         'security/ir.model.access.csv',
@@ -28,7 +28,8 @@
         'views/tenant_views.xml',  # Add this line to include the tenant_views.xml file
         'views/lease_views.xml',   # Add this line to include the lease_views.xml file
         'views/crm_lead_view.xml', 
-        'views/partner_view.xml',  # Add this line to include the contact_views.xml file
+        'views/contact_view.xml', 
+        'Data/data.xml',# Add this line to include the contact_views.xml file
         'views/menu.xml',  # Add this line to include the crm_views.xml file
         
     ],

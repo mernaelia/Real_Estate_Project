@@ -34,7 +34,7 @@
         <field name="arch" type="xml">
             <form string="Lease">
             <header>
-                <field name="state" widget="statusbar"/>
+                <field  name="state" widget="statusbar"/>
                 <button name="active" string="Active" type="object" class="oe_highlight" invisible="state == 'active'"/>
                 <button name="mark_draft" string="Make Draft" type="object" class="oe_highlight" invisible="state == 'draft'"/>
                 <button name="mark_at_risk" string="Mark as At Risk" type="object" class="oe_highlight" invisible="state == 'at_risk'"/>
@@ -68,6 +68,11 @@
                         </page>
                     </notebook>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>

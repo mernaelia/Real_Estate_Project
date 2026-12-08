@@ -1,26 +1,29 @@
-from odoo import models, fields, api
+from odoo import models, api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
     _description = 'Real Estate Tenant'
     _order = 'name asc'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
     
     # === CORE FIELDS ===
-    name = fields.Char(string='Tenant Name', required=True, index=True)
-    email = fields.Char(string='Email', required=True, index=True)
-    phone = fields.Char(string='Phone Number')
-    mobile = fields.Char(string='Mobile Number')
-    city = fields.Char(string='City')
+    name = fields.Char(string='Tenant Name', required=True, index=True, tracking=True)
+    email = fields.Char(string='Email', required=True, index=True, tracking=True)
+    phone = fields.Char(string='Phone Number' ,tracking=True)
+    mobile = fields.Char(string='Mobile Number', tracking=True)
+    city = fields.Char(string='City', tracking=True)
     date_joined = fields.Date(string='Date Joined', default=fields.Date.today, readonly=True)
-    date_of_birth = fields.Date(string='Date of Birth')
-    notes = fields.Text(string='Notes')
+    date_of_birth = fields.Date(string='Date of Birth', tracking=True)
+    age = fields.Integer(string='Age', readonly=True)
+    notes = fields.Text(string='Notes' ,tracking=True)
     active = fields.Boolean(string='Active', default=True)
     property_type = fields.Selection([
         ('apartment', 'Apartment'),
         ('house', 'House'),
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
-    ], string='Property Type', required=True)
+    ], string='Property Type', required=True, tracking=True)
 
     def get_tenant_name(self):
         for record in self:
@@ -28,3 +31,28 @@ class Tenant(models.Model):
                 record.write({'notes': "Active"})
             else:
                 record.write({'notes': record.name })
+
+    @api.model
+    def create(self, vals):
+        birth_date = fields.Date.to_date(vals.get('date_of_birth'))
+        vals['age'] = fields.Date.today().year - birth_date.year
+        email = vals.get('email')
+        if not email  :
+                raise UserError("Email is required")
+        return super(Tenant, self).create(vals)
+
+    def write(self, vals):
+        if 'date_of_birth' in vals:
+            birth_date = fields.Date.to_date(vals.get('date_of_birth'))
+            vals['age'] = fields.Date.today().year - birth_date.year
+        return super(Tenant, self).write(vals)
+
+    def copy(self, default=None):
+        if self.property_type=='villa':
+            raise UserError("property type is villa, cannot duplicate")
+        else:
+            default = dict(default or {})
+            default.update({
+            'notes': 'Not villa',
+            })
+        return super().copy(default) 
