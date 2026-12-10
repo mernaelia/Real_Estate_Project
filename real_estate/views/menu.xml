@@ -22,5 +22,6 @@
                 name="Leases"
                 parent="menu_real_estate_root"
                 action="action_lease"
+                groups="real_estate.group_lease"
                 sequence="30"/>      
 </odoo>

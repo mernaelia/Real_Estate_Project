@@ -12,6 +12,7 @@
                 <field name="end_date" optional="show"/>
                 <field name="monthly_rent" optional="show"/>
                 <field name="deposit_paid" optional="show"/>
+                <field name="created_by" optional="show"/>
             </tree>
         </field>
     </record>
@@ -37,7 +38,7 @@
                 <field  name="state" widget="statusbar"/>
                 <button name="active" string="Active" type="object" class="oe_highlight" invisible="state == 'active'"/>
                 <button name="mark_draft" string="Make Draft" type="object" class="oe_highlight" invisible="state == 'draft'"/>
-                <button name="mark_at_risk" string="Mark as At Risk" type="object" class="oe_highlight" invisible="state == 'at_risk'"/>
+                <button name="mark_at_risk" string="Mark as At Risk" type="object" class="oe_highlight" invisible="state == 'at_risk'" groups="real_estate.group_property_manager"/>
                 <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
             </header>
                 <sheet>
@@ -50,6 +51,7 @@
                         <group>
                             <field name="property_id"/>
                             <field name="tenant_id"/>
+                            <field name="created_by"/>
                         </group>
                         <group>
                             <field name="start_date"/>

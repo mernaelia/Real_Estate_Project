@@ -1,5 +1,6 @@
 from odoo import models, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError
 
 class Tenant(models.Model):
     _name = 'real_estate.tenant'
@@ -25,8 +26,11 @@ class Tenant(models.Model):
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True, tracking=True)
 
+
     def get_tenant_name(self):
         for record in self:
+            if not self.env.user.has_group('real_estate.group_tenant_manager'):
+                    raise AccessError("Only Tenant Managers can see tenants users ")             
             if (record.active is True):
                 record.write({'notes': "Active"})
             else:

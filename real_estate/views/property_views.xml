@@ -43,7 +43,7 @@
                         <field name="square_feet"/>
                     </group>
                     <group>
-                        <field name="price"/>
+                        <field name="price" groups="real_estate.group_property_manager"/>
                         <field name="bedrooms"/>
                         <field name="agent_id"/>
                     </group>

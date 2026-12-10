@@ -21,10 +21,18 @@ class Lease(models.Model):
         ondelete='cascade',
         index=True,
         tracking=True
-    )
+        )
+    created_by = fields.Many2one(
+        'res.users',
+        string='Created By',
+        readonly=True,
+        ondelete='cascade',
+        index=True,
+        tracking=True
+        )
     start_date = fields.Date(string='Start Date',readonly=True)
     end_date = fields.Date(string='End Date', required=True)
-    monthly_rent = fields.Float(string='Monthly Rent', required=True ,readonly=True)
+    monthly_rent = fields.Float(string='Monthly Rent', required=False ,readonly=True)
     deposit_paid = fields.Float(string='Deposit Paid' ,readonly=True)
     notes = fields.Text(string='Notes', tracking=True)
 
@@ -58,6 +66,21 @@ class Lease(models.Model):
     @api.model
     def create(self, vals):
         """Override create to generate lease reference"""
+        if vals.get('name', 'New') == 'New':
+            vals['start_date'] = fields.Date.today()
+            vals['created_by'] = self.env.user.id
+            vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.lease')
+
+            if self.env.user.has_group('real_estate.group_lease_manager'):
+                vals['monthly_rent'] = self.env['real_estate.property'].browse(vals.get('property_id')).price
+                vals['deposit_paid'] = self.env['real_estate.property'].browse(vals.get('property_id')).price * 0.2
+                vals['notes'] = f"created by {self.env.user.name}"
+            elif self.env.user.has_group('real_estate.group_lease'):
+                vals['monthly_rent'] = self.env['real_estate.property'].browse(vals.get('property_id')).price
+                vals['deposit_paid'] = self.env['real_estate.property'].browse(vals.get('property_id')).price * 0.1
+                vals['notes'] = f"created by {self.env.user.name}"
+
+        return super(Lease, self).create(vals)
         # if vals.get('name', 'New') == 'New':
         vals['start_date'] = fields.Date.today()
         vals['name'] = self.env['ir.sequence'].next_by_code('real_estate.lease')
@@ -68,7 +91,6 @@ class Lease(models.Model):
         property_id = self.env['real_estate.property'].browse(vals.get('property_id'))
         tenant_id = self.env['real_estate.tenant'].browse(vals.get('tenant_id'))
         vals['monthly_rent'] = property_id.price
-        vals['deposit_paid'] = property_id.price * 0.1
         vals['notes'] = f"Lease for {property_id.name} with tenant {tenant_id.name}"
         return super(Lease, self).create(vals)
     

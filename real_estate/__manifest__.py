@@ -21,6 +21,7 @@
     'depends': ['base', 'crm', 'mail'],  # Add 'crm' and 'mail' alongside your existing dependencies
     # always loaded
     'data': [
+        'security/security.xml',
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
@@ -29,7 +30,7 @@
         'views/lease_views.xml',   # Add this line to include the lease_views.xml file
         'views/crm_lead_view.xml', 
         'views/contact_view.xml', 
-        'Data/data.xml',# Add this line to include the contact_views.xml file
+        'Data/data.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
         
     ],
