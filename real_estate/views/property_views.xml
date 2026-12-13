@@ -46,6 +46,8 @@
                         <field name="price" groups="real_estate.group_property_manager"/>
                         <field name="bedrooms"/>
                         <field name="agent_id"/>
+                        <field name="monthly_revenue" readonly="1"/>
+                        
                     </group>
                 </group>
                 <notebook>

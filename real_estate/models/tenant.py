@@ -25,6 +25,15 @@ class Tenant(models.Model):
         ('villa', 'Villa'),
         ('commercial', 'Commercial'),
     ], string='Property Type', required=True, tracking=True)
+    lease_ids = fields.One2many(
+    'real_estate.lease',
+    'tenant_id',
+    string='Leases'
+    )
+    paid_amount = fields.Float(
+    string='Paid Amount',
+    compute='_compute_paid_amount'
+    )
 
 
     def get_tenant_name(self):
@@ -60,3 +69,18 @@ class Tenant(models.Model):
             'notes': 'Not villa',
             })
         return super().copy(default) 
+    
+
+    @api.depends('lease_ids.state', 'lease_ids.monthly_rent')
+    def _compute_paid_amount(self):
+        for record in self:
+            active_leases = record.lease_ids.filtered(
+                lambda l: l.state == 'active'
+            )
+            record.paid_amount = sum(active_leases.mapped('monthly_rent')) 
+
+    @api.onchange('property_type')
+    def _onchange_property_type(self):
+        for record in self:
+            if record.property_type:
+                record.notes = f'property type is "{record.property_type}"'

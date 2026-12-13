@@ -56,6 +56,8 @@
                         <group>
                             <field name="start_date"/>
                             <field name="end_date"/>
+                            <field name="duration_months" readonly="1"/>
+                            <field name="is_active" readonly="1"/>
                         </group>
                     </group>
                     <group string="Financial Details">
@@ -91,6 +93,7 @@
             <field name="tenant_id"/>
             <separator/>
             <filter string="Deposit Paid" name="deposit_paid" domain="[('deposit_paid', '&gt;', 0)]"/>
+            
             <separator/>
             <group expand="0" string="Group By">
                 <filter string="Property" name="group_by_property" context="{'group_by': 'property_id'}"/>
