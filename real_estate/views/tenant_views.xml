@@ -62,6 +62,16 @@
                         <page string="Notes">
                             <field name="notes"/>
                         </page>
+                        <page string="Leases">
+                            <field name="lease_ids" readonly="1">
+                                <tree create="false" delete="false" editable="false" no_open="1">
+                                    <field name="name"/>
+                                    <field name="tenant_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                </tree>
+                            </field>                                
+                        </page>         
                     </notebook>
                 </sheet>
                 <div class="oe_chatter">
