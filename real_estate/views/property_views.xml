@@ -30,12 +30,14 @@
                 <button name="get_available_properties" string="Get Available Properties" type="object" class="oe_highlight"/>
 
             </header>
+            
             <sheet>
                 <div class="oe_title">
                     <h1>
                         <field name="name" placeholder="Property Name"/>
                     </h1>
                 </div>
+                
                 <group string="Property Details">
                     <group>
                         <field name="property_type"/>

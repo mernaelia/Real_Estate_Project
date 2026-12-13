@@ -31,7 +31,11 @@
         'views/crm_lead_view.xml', 
         'views/contact_view.xml', 
         'Data/data.xml',
+        'views/configuration.xml',
+        'views/payment_view.xml',
+        'views/maintenance.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
+
         
     ],
     # only loaded in demonstration mode

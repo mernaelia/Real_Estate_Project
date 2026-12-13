@@ -23,5 +23,33 @@
                 parent="menu_real_estate_root"
                 action="action_lease"
                 groups="real_estate.group_lease"
-                sequence="30"/>      
+                sequence="30"/>  
+
+
+    <menuitem id="menu_payment"
+              name="Payments"
+              parent="menu_real_estate_root"
+              action="action_lease_payment"
+              groups="real_estate.group_lease"
+              sequence="35"/>
+
+    <menuitem id="menu_configuration"
+                name="Configuration"
+                parent="menu_real_estate_root"
+                groups="real_estate.group_lease_manager"
+                sequence="50"/>
+    
+        <menuitem id="menu_payment_method"
+                name="Payment Methods"
+                parent="menu_configuration"
+                action="action_payment_method"
+                groups="real_estate.group_lease_manager"
+                sequence="10"/>
+
+    <menuitem id="menu_maintenance"
+              name="Maintenance"
+              parent="menu_real_estate_root"
+              action="action_maintenance_request"
+              sequence="45"/>
+
 </odoo>

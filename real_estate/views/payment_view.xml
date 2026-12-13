@@ -1,0 +1,46 @@
+<odoo>
+    <record id="view_lease_payment_tree" model="ir.ui.view">
+        <field name="name">lease.payment.tree</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <tree string="Lease Payments">
+                <field name="name"/>
+                <field name="lease_id"/>
+                <field name="due_date"/>
+                <field name="amount"/>
+                <field name="payment_date"/>
+                <field name="payment_method_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_lease_payment_form" model="ir.ui.view">
+        <field name="name">lease.payment.form</field>
+        <field name="model">lease.payment</field>
+        <field name="arch" type="xml">
+            <form string="Lease Payment">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="lease_id"/>
+                            <field name="payment_method_id"/>
+                        </group>
+                        <group>
+                            <field name="due_date"/>
+                            <field name="amount"/>
+                            <field name="payment_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+
+    </record>
+        <record id="action_lease_payment" model="ir.actions.act_window">
+        <field name="name">Payments</field>
+        <field name="res_model">lease.payment</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+</odoo>
