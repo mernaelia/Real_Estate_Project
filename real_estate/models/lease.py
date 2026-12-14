@@ -135,4 +135,4 @@ class Lease(models.Model):
     def _onchange_monthly_rent(self):
         if self.monthly_rent and not self.deposit_paid:
             self.deposit_paid = self.monthly_rent 
-    
+

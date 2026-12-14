@@ -18,7 +18,10 @@ class Property(models.Model):
     ], string='Property Type', required=True)
     lease_ids = fields.One2many('real_estate.lease', 'property_id', string='Leases')
     monthly_revenue = fields.Float(string='Monthly Revenue', compute='_compute_monthly_revenue')
-
+    lease_count = fields.Integer(
+    string='Lease Count',
+    compute='_compute_lease_count'
+)
     def mark_as_available(self):
         """Mark property as available"""
         if not self.env.user.has_group('real_estate.group_property_manager'):
@@ -60,3 +63,17 @@ class Property(models.Model):
                 lambda l: l.state != 'expired' and l.state != 'cancelled'
             )
             record.monthly_revenue = sum(active_leases.mapped('monthly_rent'))
+
+    def _compute_lease_count(self):
+        for record in self:
+            record.lease_count = self.env['real_estate.lease'].search_count(
+                [('property_id', '=', record.id)]
+            )
+
+    def action_view_leases(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id('real_estate.action_lease')
+        action['domain'] = [('property_id', '=', self.id)]
+        action['context'] = {'default_property_id': self.id}
+        return action
+

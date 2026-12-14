@@ -35,6 +35,10 @@ class Tenant(models.Model):
     compute='_compute_paid_amount'
     )
 
+    lease_count = fields.Integer(
+    string='Lease Count',
+    compute='_compute_lease_count'
+    )
 
     def get_tenant_name(self):
         for record in self:
@@ -84,3 +88,16 @@ class Tenant(models.Model):
         for record in self:
             if record.property_type:
                 record.notes = f'property type is "{record.property_type}"'
+
+    def _compute_lease_count(self):
+        for record in self:
+            record.lease_count = self.env['real_estate.lease'].search_count(
+                [('tenant_id', '=', record.id)]
+            )
+
+    def action_view_leases(self):
+        self.ensure_one()
+        action = self.env['ir.actions.act_window']._for_xml_id('real_estate.action_lease')
+        action['domain'] = [('tenant_id', '=', self.id)]
+        action['context'] = {'default_tenant_id': self.id}
+        return action

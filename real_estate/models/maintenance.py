@@ -1,4 +1,6 @@
 from odoo import api, fields, models
+from odoo.exceptions import UserError
+
 class MaintenanceRequest(models.Model):
     _name = 'maintenance.request'
     _description = 'Property Maintenance Request'
@@ -6,7 +8,7 @@ class MaintenanceRequest(models.Model):
     
     name = fields.Char()
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
-    lease_id = fields.Many2one('real_estate.lease')
+    lease_id = fields.Many2one('real_estate.lease' , domain=[('state', '=', 'active')])
     tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
     
     issue_type = fields.Selection([
@@ -45,5 +47,16 @@ class MaintenanceRequest(models.Model):
         for record in self:
             record.total_cost = record.actual_cost * 1.3
 
+    # @api.onchange('scheduled_date')
+    # def _onchange_scheduled_date(self):
+    #     for record in self:
+    #         if record.scheduled_date and record.scheduled_date.date() != fields.Date.today():
+    #             raise UserError("error")
 
-
+    def write(self, vals):
+        if 'scheduled_date' in vals and vals['scheduled_date']:
+            new_date = fields.Date.to_date(vals['scheduled_date'])
+            if new_date != fields.Date.today():
+                raise UserError("error")
+                
+            return super().write(vals)
