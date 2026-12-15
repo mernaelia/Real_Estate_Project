@@ -14,7 +14,6 @@ class LeasePayment(models.Model):
     amount = fields.Float(string='Amount Due', required=True, tracking=True)
     payment_date = fields.Date(string='Payment Date', tracking=True)
     payment_method_id = fields.Many2one('payment.methods', string='Payment Method')
-
     def create(self, vals):
         """Override create to generate payment reference"""
         if vals.get('name', 'New') == 'New':
@@ -23,4 +22,4 @@ class LeasePayment(models.Model):
                 raise UserError(_('The payment sequence is not configured.'))
             vals['name'] = payment_number
         return super().create(vals)
-    
+

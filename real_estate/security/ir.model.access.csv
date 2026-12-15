@@ -10,3 +10,5 @@ access_payment_method_manager,payment.method.manager,model_payment_methods,group
 access_lease_payment_user,lease.payment.user,model_lease_payment,group_lease,1,1,1,0
 access_lease_payment_manager,lease.payment.manager,model_lease_payment,group_lease_manager,1,1,1,1
 access_maintenance_user,maintenance.user,model_maintenance_request,,1,1,1,1
+access_maintenance_wizard,maintenance.user.wizard,model_maintenance_request_wizard,,1,1,1,1
+access_payment_wizard,payment.user.wizard,model_payment_wizard,,1,1,1,1

@@ -5,8 +5,9 @@ class MaintenanceRequest(models.Model):
     _name = 'maintenance.request'
     _description = 'Property Maintenance Request'
     _inherit = ['mail.thread', 'mail.activity.mixin']
+
     
-    name = fields.Char()
+    name = fields.Char(string='Maintenance Reference',required=True, default='New', readonly=True)
     property_id = fields.Many2one(related='lease_id.property_id', store=True)
     lease_id = fields.Many2one('real_estate.lease' , domain=[('state', '=', 'active')])
     tenant_id = fields.Many2one(related='lease_id.tenant_id', store=True)
@@ -60,3 +61,11 @@ class MaintenanceRequest(models.Model):
                 raise UserError("error")
                 
             return super().write(vals)
+
+    def create(self, vals):
+        if vals.get('name', 'New') == 'New':
+            Maintenance_number = self.env['ir.sequence'].next_by_code('maintenance.request')
+            if not Maintenance_number:
+                raise UserError(_('The payment sequence is not configured.'))
+            vals['name'] = Maintenance_number
+        return super().create(vals)

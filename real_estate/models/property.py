@@ -73,7 +73,14 @@ class Property(models.Model):
     def action_view_leases(self):
         self.ensure_one()
         action = self.env['ir.actions.act_window']._for_xml_id('real_estate.action_lease')
-        action['domain'] = [('property_id', '=', self.id)]
-        action['context'] = {'default_property_id': self.id}
+        action['context'] = {'default_tenant_id': self.id}
+
+        if len(self.lease_ids) == 1:
+            form_view = [(view_id, view_type) for view_id, view_type in action['views'] if view_type == 'form']
+            action['views'] = form_view or [(False, 'form')]
+            action['res_id'] = self.lease_ids.id
+        else:
+            action['domain'] = [('id', 'in', self.lease_ids.ids)]
+
         return action
 

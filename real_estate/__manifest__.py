@@ -20,14 +20,16 @@
     # any module necessary for this one to work correctly
     'depends': ['base', 'crm', 'mail'],  # Add 'crm' and 'mail' alongside your existing dependencies
     # always loaded
-    'data': [
+    'data': [  # Add this line to include the tenant_views.xml file
         'security/security.xml',
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
         'views/property_views.xml',
-        'views/tenant_views.xml',  # Add this line to include the tenant_views.xml file
-        'views/lease_views.xml',   # Add this line to include the lease_views.xml file
+        'views/tenant_views.xml',
+        'wizard/maintenance_wizard.xml',
+        'wizard/payment_wizard.xml',
+        'views/lease_views.xml', 
         'views/crm_lead_view.xml', 
         'views/contact_view.xml', 
         'Data/data.xml',

@@ -46,7 +46,13 @@ class Lease(models.Model):
 
     duration_months = fields.Integer(string='Duration (Months)', compute='_compute_duration', store=True)
     is_active = fields.Boolean(string='Currently Active', compute='_compute_is_active')  
-
+    payment_ids = fields.One2many('lease.payment', 'lease_id', string='Payments')
+    paid_amount = fields.Float(
+        string='Paid Amount',
+        compute='_compute_paid_amount',
+        store=True,
+        readonly=True
+    )
     def active(self):
         """Mark lease as active"""
         for record in self:
@@ -136,3 +142,7 @@ class Lease(models.Model):
         if self.monthly_rent and not self.deposit_paid:
             self.deposit_paid = self.monthly_rent 
 
+    @api.depends('payment_ids', 'payment_ids.amount')
+    def _compute_paid_amount(self):
+            for record in self:
+                record.paid_amount = sum(record.payment_ids.mapped('amount'))
