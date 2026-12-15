@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Properties Listing page -->
+    <record id="website_menu_properties" model="website.menu">
+        <field name="name">Properties</field>
+        <field name="url">/properties</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">15</field>
+    </record>
+
+    <!-- Property Search / Availability page
+    <record id="website_menu_property_search" model="website.menu">
+        <field name="name">Find a Property</field>
+        <field name="url">/properties/search</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">20</field>
+    </record> -->
+
+    <!-- Tenants Listing page -->
+    <record id="website_menu_tenants" model="website.menu">
+        <field name="name">Tenants</field>
+        <field name="url">/tanent</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">25</field>
+    </record>
+</odoo>

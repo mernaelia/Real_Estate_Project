@@ -1,0 +1,104 @@
+<odoo>
+    <template id="tenant_listing_page" name="Tenant Listings">
+        <t t-call="website.layout">
+            <t t-set="head_title">Tenants Directory</t>
+            <div id="wrap" class="oe_structure">
+                <div class="container mt-5">
+                    <h1 class="text-center mb-4">Tenants List</h1>
+                    
+                    <!-- Search Filters -->
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <form method="get" action="/tanent" class="row g-3">
+                                
+                                <!-- Name -->
+                                <div class="col-md-3">
+                                    <label>Name</label>
+                                    <input type="text" name="name" class="form-control" 
+                                           placeholder="Search by name..."
+                                           t-att-value="search_filters.get('name', '')"/>
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-2">
+                                    <label>Phone</label>
+                                    <input type="text" name="phone" class="form-control" 
+                                           placeholder="Phone..."
+                                           t-att-value="search_filters.get('phone', '')"/>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-3">
+                                    <label>Email</label>
+                                    <input type="text" name="email" class="form-control" 
+                                           placeholder="Email..."
+                                           t-att-value="search_filters.get('email', '')"/>
+                                </div>
+
+                                <!-- City -->
+                                <div class="col-md-2">
+                                    <label>City</label>
+                                    <input type="text" name="city" class="form-control" 
+                                           placeholder="City..."
+                                           t-att-value="search_filters.get('city', '')"/>
+                                </div>
+                                
+                                <!-- Property Type -->
+                                <div class="col-md-2">
+                                    <label>Property Type</label>
+                                    <select name="property_type" class="form-select">
+                                        <option value="">All Types</option>
+                                        <t t-foreach="property_types" t-as="ptype">
+                                            <option t-att-value="ptype['id']" 
+                                                    t-att-selected="'selected' if search_filters.get('property_type') == str(ptype['id']) else None">
+                                                <t t-esc="ptype['name']"/>
+                                            </option>
+                                        </t>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary">Search</button>
+                                    <a href="/tanent" class="btn btn-secondary">Clear</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Tenants Grid -->
+                    <div class="row">
+                        <t t-if="not tenants">
+                            <div class="col-12 text-center">
+                                <p class="text-muted">No tenants found matching your criteria.</p>
+                            </div>
+                        </t>
+                        
+                        <t t-foreach="tenants" t-as="tenant">
+                            <div class="col-md-4 mb-4">
+                                <div class="card h-100 tenant-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title text-primary">
+                                            <t t-esc="tenant.name"/>
+                                        </h5>
+                                        <p class="card-text mt-3">
+                                            <strong>Phone:</strong> <t t-esc="tenant.phone or 'N/A'"/><br/>
+                                            <strong>Email:</strong> <t t-esc="tenant.email or 'N/A'"/><br/>
+                                            <strong>City:</strong> <t t-esc="tenant.city or 'N/A'"/><br/>
+                                            <t t-if="'property_type' in tenant._fields and tenant.property_type">
+                                                <strong>Preferred Type:</strong> <span t-field="tenant.property_type"/>
+                                            </t>
+                                        </p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <a t-attf-href="/tanent/#{tenant.id}" 
+                                        class="btn btn-outline-primary w-100">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

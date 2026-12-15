@@ -41,11 +41,14 @@
                 <field name="lease_count" widget="statinfo" string="Leases"/>
             </button>
             </div>
-                <div class="oe_title">
-                    <h1>
-                        <field name="name" placeholder="Property Name"/>
-                    </h1>
-                </div>
+
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Property Name"/>
+                        </h1>
+                    </div>
+
                 
                 <group string="Property Details">
                     <group>

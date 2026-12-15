@@ -22,6 +22,7 @@
     # always loaded
     'data': [  # Add this line to include the tenant_views.xml file
         'security/security.xml',
+        'Data/website_menu_data.xml',
         'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
@@ -36,6 +37,8 @@
         'views/configuration.xml',
         'views/payment_view.xml',
         'views/maintenance.xml',
+        'views/property_templates.xml',
+        'views/tenant_templates.xml' ,
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         

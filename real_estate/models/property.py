@@ -21,7 +21,13 @@ class Property(models.Model):
     lease_count = fields.Integer(
     string='Lease Count',
     compute='_compute_lease_count'
-)
+    )
+    image_1920 = fields.Image(string="Property Image", max_width=1920, max_height=1920)
+    bathrooms = fields.Integer(string='Bathrooms')
+    created_date = fields.Date(string='Created Date', default=fields.Date.today, readonly=True)
+    available_from = fields.Date(string='Available From')
+    deposit_required = fields.Float(string='Security Deposit')
+
     def mark_as_available(self):
         """Mark property as available"""
         if not self.env.user.has_group('real_estate.group_property_manager'):
