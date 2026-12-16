@@ -39,6 +39,7 @@ class Tenant(models.Model):
     string='Lease Count',
     compute='_compute_lease_count'
     )
+    user_id = fields.Many2one('res.users', string='Related User', index=True)
 
     def get_tenant_name(self):
         for record in self:
