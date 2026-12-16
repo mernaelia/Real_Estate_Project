@@ -1,4 +1,4 @@
-from odoo import api, fields, models
+from odoo import models, fields, api, _
 from odoo.exceptions import UserError
 
 class MaintenanceRequest(models.Model):
@@ -55,17 +55,18 @@ class MaintenanceRequest(models.Model):
     #             raise UserError("error")
 
     def write(self, vals):
-        if 'scheduled_date' in vals and vals['scheduled_date']:
+        if vals.get('scheduled_date'):
             new_date = fields.Date.to_date(vals['scheduled_date'])
             if new_date != fields.Date.today():
-                raise UserError("error")
-                
-            return super().write(vals)
+                raise UserError(_("Scheduled date must be today."))
+        return super().write(vals)
 
-    def create(self, vals):
-        if vals.get('name', 'New') == 'New':
-            Maintenance_number = self.env['ir.sequence'].next_by_code('maintenance.request')
-            if not Maintenance_number:
-                raise UserError(_('The payment sequence is not configured.'))
-            vals['name'] = Maintenance_number
-        return super().create(vals)
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('name', 'New') == 'New':
+                number = self.env['ir.sequence'].next_by_code('maintenance.request')
+                if not number:
+                    raise UserError(_('The maintenance sequence is not configured.'))
+                vals['name'] = number
+        return super().create(vals_list)
