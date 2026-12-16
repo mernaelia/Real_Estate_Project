@@ -159,13 +159,19 @@ class RealEstatePortal(CustomerPortal):
             ('user_id', '=', request.env.user.id)
         ], limit=1)
         lease_count = 0
+        payment_count = 0
         if tenant:
             lease_count = request.env['real_estate.lease'].sudo().search_count([
-                ('tenant_id', '=', tenant.id)
+                ('tenant_id', '=', tenant.id),
+            ])
+
+            payment_count = request.env['lease.payment'].sudo().search_count([
+                ('lease_id.tenant_id', '=', tenant.id)
             ])
         values.update({
             'lease_count': lease_count,
             'tenant': tenant,
+            'payment_count': payment_count,
         })
         return values
 
@@ -187,9 +193,22 @@ class RealEstatePortal(CustomerPortal):
         })
         return request.render('real_estate.portal_my_leases', values)
 
+    @http.route(['/my/payments', '/my/payments/page/<int:page>'], type='http', auth='user', website=True)
+    def portal_my_payments(self, page=1, **kw):
+        values = self._prepare_portal_layout_values()
+        tenant = values.get('tenant')
+        if not tenant:
+            values.update({
+                'payments': request.env['lease.payment'].sudo().browse(),
+            })
+            return request.render('real_estate.portal_my_payments', values)
 
-
-
-
+        payments = request.env['lease.payment'].sudo().search([
+            ('lease_id.tenant_id', '=', tenant.id)
+        ], order='due_date desc, id desc')
+        values.update({
+            'payments': payments,
+        })
+        return request.render('real_estate.portal_my_payments', values)
 
 

@@ -40,6 +40,7 @@
         'views/property_templates.xml',
         'views/tenant_templates.xml' ,
         'views/portal_templates.xml',
+        'views/potral_payment_templates.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         
