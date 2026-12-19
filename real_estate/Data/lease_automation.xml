@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_lease_activation_message" model="ir.actions.server">
+        <field name="name">Log Lease Activation</field>
+        <field name="model_id" ref="model_real_estate_lease"/>
+        <field name="state">code</field>
+        <field name="code">
+for lease in records:
+    lease.message_post(body='Lease activated by an automation rule.')
+        </field>
+    </record>
+
+    <!-- The before/after domains detect a transition into the active state. -->
+    <record id="automation_lease_activated" model="base.automation">
+        <field name="name">Log Lease Activation</field>
+        <field name="model_id" ref="model_real_estate_lease"/>
+        <field name="trigger">on_create_or_write</field>
+        <field name="filter_pre_domain">[('state', '!=', 'active')]</field>
+        <field name="filter_domain">[('state', '=', 'active')]</field>
+        <field name="action_server_ids" eval="[(6, 0, [ref('action_lease_activation_message')])]"/>
+    </record>
+</odoo>

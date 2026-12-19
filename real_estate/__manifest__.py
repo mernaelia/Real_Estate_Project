@@ -18,7 +18,7 @@
     'version': '0.1',
 
     # any module necessary for this one to work correctly
-    'depends': ['base', 'crm', 'mail','portal',],  # Add 'crm' and 'mail' alongside your existing dependencies
+    'depends': ['base', 'crm', 'mail','portal','base_automation'],  # Add 'crm' and 'mail' alongside your existing dependencies
     # always loaded
     'data': [  # Add this line to include the tenant_views.xml file
         'security/security.xml',
@@ -43,6 +43,8 @@
         'views/potral_payment_templates.xml',
         'views/portal_maintenance.xml',
         'Data/mail_template_data.xml',
+        'Data/lease_automation.xml',
+
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         
