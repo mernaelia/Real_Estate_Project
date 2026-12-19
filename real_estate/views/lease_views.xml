@@ -42,6 +42,7 @@
                 <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
                 <button name="%(real_estate.action_maintenance_request_wizard)d" string="Maintenance Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
                 <button name="%(real_estate.action_payment_wizard)d" string="Payment Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
+                <button name="send_reminder_email" string="Send Reminder" type="object"/>
 
 
             </header>
@@ -62,6 +63,8 @@
                             <field name="end_date"/>
                             <field name="duration_months" readonly="1"/>
                             <field name="is_active" readonly="1"/>
+                            <field name="next_payment_date"/>
+                            <field name="last_reminder_sent"/>
                         </group>
                     </group>
                     <group string="Financial Details">
@@ -159,4 +162,19 @@
             </kanban>
         </field>
     </record>   
+
+
+    <record id="ir_cron_auto_expire_leases" model="ir.cron">
+        <field name="name">Real Estate: Auto Expire Leases</field>
+        <field name="model_id" ref="model_real_estate_lease"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_auto_expire_leases()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:40:00')"/>
+        <field name="doall" eval="False"/>
+        <field name="active" eval="True"/>
+    </record>
+
 </odoo>

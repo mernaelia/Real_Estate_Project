@@ -1,5 +1,6 @@
 from odoo import models, fields, api, _
 from odoo.exceptions import UserError
+from datetime import datetime, timedelta
 
 class MaintenanceRequest(models.Model):
     _name = 'maintenance.request'
@@ -54,12 +55,12 @@ class MaintenanceRequest(models.Model):
     #         if record.scheduled_date and record.scheduled_date.date() != fields.Date.today():
     #             raise UserError("error")
 
-    def write(self, vals):
-        if vals.get('scheduled_date'):
-            new_date = fields.Date.to_date(vals['scheduled_date'])
-            if new_date != fields.Date.today():
-                raise UserError(_("Scheduled date must be today."))
-        return super().write(vals)
+    # def write(self, vals):
+    #     if vals.get('scheduled_date'):
+    #         new_date = fields.Date.to_date(vals['scheduled_date'])
+    #         if new_date != fields.Date.today():
+    #             raise UserError(_("Scheduled date must be today."))
+    #     return super().write(vals)
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -70,3 +71,22 @@ class MaintenanceRequest(models.Model):
                     raise UserError(_('The maintenance sequence is not configured.'))
                 vals['name'] = number
         return super().create(vals_list)
+
+    def _cron_auto_schedule(self):
+        today = fields.Date.today()
+        tomorrow = today + timedelta(days=1)
+
+        records = self.search([
+            ('state', '!=', 'done'),
+        ])
+
+        for rec in records:
+            if not rec.scheduled_date:
+                rec.write({
+                    'scheduled_date': tomorrow,
+                    'state': 'assigned',
+                })
+            elif rec.scheduled_date < today:
+                rec.write({
+                    'state': 'done',
+                })

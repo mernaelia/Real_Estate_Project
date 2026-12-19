@@ -41,6 +41,8 @@
         'views/tenant_templates.xml' ,
         'views/portal_templates.xml',
         'views/potral_payment_templates.xml',
+        'views/portal_maintenance.xml',
+        'Data/mail_template_data.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         

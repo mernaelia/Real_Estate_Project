@@ -90,3 +90,12 @@ class Property(models.Model):
 
         return action
 
+
+    def _cron_auto_rent(self):
+        records = self.search([
+            ('price', '>', 0),
+        ])
+        for record in records:
+            record.write({
+                'price': record.price * 1.10,
+            })
