@@ -42,8 +42,7 @@ class MaintenanceRequest(models.Model):
     actual_cost = fields.Float()
     preferred_date = fields.Date(string='Preferred Maintenance Date')
     tenant_phone = fields.Char(string='Tenant Contact Phone')
-    total_cost = fields.Float(compute='_compute_total_cost', string='Total Cost')
-
+    total_cost = fields.Float(compute='_compute_total_cost', string='Total Cost', store=True)
     @api.depends('actual_cost')
     def _compute_total_cost(self):
         for record in self:

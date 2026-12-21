@@ -49,6 +49,7 @@
         'wizard/bulk_assign_wizard_view.xml',
         'report/property_report.xml',
         'report/report.xml',
+        'report/lease_report.xml',
         'report/tenant_report.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 

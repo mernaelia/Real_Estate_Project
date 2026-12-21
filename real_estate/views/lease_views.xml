@@ -40,6 +40,7 @@
                 <button name="mark_draft" string="Make Draft" type="object" class="oe_highlight" invisible="state == 'draft'"/>
                 <button name="mark_at_risk" string="Mark as At Risk" type="object" class="oe_highlight" invisible="state == 'at_risk'" groups="real_estate.group_property_manager"/>
                 <button name="get_tenant_name" string="Get Tenant Name" type="object" class="oe_highlight"/>
+                <button name="action_print_lease_summary" string="Print Financial Report" type="object" class="btn-primary"/>
                 <button name="%(real_estate.action_maintenance_request_wizard)d" string="Maintenance Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
                 <button name="%(real_estate.action_payment_wizard)d" string="Payment Request" type="action" context="{'default_lease_id': active_id}" invisible="state != 'active'"/>
                 <button name="send_reminder_email" string="Send Reminder" type="object"/>
@@ -72,9 +73,7 @@
                             <field name="monthly_rent"/>
                             <field name="deposit_paid"/>
                             <field name="paid_amount"/>
-
-                            
-
+                            <field name="total_maintenance_amountt"/>
                     </group>
                     </group>
                     <notebook>

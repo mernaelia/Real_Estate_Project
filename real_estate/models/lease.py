@@ -48,12 +48,22 @@ class Lease(models.Model):
     duration_months = fields.Integer(string='Duration (Months)', compute='_compute_duration', store=True)
     is_active = fields.Boolean(string='Currently Active', compute='_compute_is_active')  
     payment_ids = fields.One2many('lease.payment', 'lease_id', string='Payments')
+    maintenance_ids = fields.One2many('maintenance.request', 'lease_id', string='Maintenances')    
     paid_amount = fields.Float(
         string='Paid Amount',
         compute='_compute_paid_amount',
         store=True,
         readonly=True
     )
+    total_maintenance_amountt =fields.Float(
+        string=' Total Maintenance Amount',
+        compute='_compute_total_maintenance_amount',
+        store=True,
+
+        readonly=True
+
+    )
+
     next_payment_date = fields.Date(string='Last Reminder date')
     last_reminder_sent = fields.Date(string='Last Reminder Sent', readonly=True)
     currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
@@ -75,6 +85,10 @@ class Lease(models.Model):
     def get_tenant_name(self):
         for record in self:
             record.write({'notes': record.tenant_id.name}) 
+
+    def action_print_lease_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_lease_summary').report_action(self)
 
     @api.model
     def create(self, vals):
@@ -150,6 +164,12 @@ class Lease(models.Model):
     def _compute_paid_amount(self):
             for record in self:
                 record.paid_amount = sum(record.payment_ids.mapped('amount'))
+
+
+    @api.depends('maintenance_ids', 'maintenance_ids.total_cost')
+    def _compute_total_maintenance_amount(self):
+        for record in self:
+            record.total_maintenance_amountt = sum(record.maintenance_ids.mapped('total_cost'))
 
     def send_reminder_email(self):
         template_xml_id = 'real_estate.email_template_payment_upcoming'

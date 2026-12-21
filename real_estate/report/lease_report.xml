@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="report_lease_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Lease Financial Report</h2>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td><strong>Paid Amount</strong></td>
+                                <td class="text-end">
+                                    <span t-field="o.paid_amount"
+                                          t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>Total Maintenance Amount</strong></td>
+                                <td class="text-end">
+                                    <span t-field="o.total_maintenance_amountt"
+                                          t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <h3 class="mt-4">Payments</h3>
+                        <t t-if="o.payment_ids">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Due Date</th>
+                                        <th>Payment Date</th>
+                                        <th>Payment Method</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.payment_ids" t-as="payment">
+                                        <td><span t-field="payment.name"/></td>
+                                        <td><span t-field="payment.due_date"/></td>
+                                        <td><span t-field="payment.payment_date"/></td>
+                                        <td><span t-field="payment.payment_method_id"/></td>
+                                        <td class="text-end">
+                                            <span t-field="payment.amount"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No payments found</p>
+                        </t>
+
+                        <h3 class="mt-4">Maintenance Requests</h3>
+                        <t t-if="o.maintenance_ids">
+                            <table class="table table-sm table-bordered" style="font-size: 11px;">
+                                <thead>
+                                    <tr>
+                                        <th>Reference</th>
+                                        <th>Issue Type</th>
+                                        <th>Urgency</th>
+                                        <th>Status</th>
+                                        <th>Description</th>
+                                        <th>Assigned To</th>
+                                        <th>Scheduled Date</th>
+                                        <th>Completion Date</th>
+                                        <th class="text-end">Actual Cost</th>
+                                        <th class="text-end">Total Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="o.maintenance_ids" t-as="maintenance">
+                                        <td><span t-field="maintenance.name"/></td>
+                                        <td><span t-field="maintenance.issue_type"/></td>
+                                        <td><span t-field="maintenance.urgency"/></td>
+                                        <td><span t-field="maintenance.state"/></td>
+                                        <td style="word-break: break-word;"><span t-field="maintenance.description"/></td>
+                                        <td><span t-field="maintenance.assigned_to"/></td>
+                                        <td><span t-field="maintenance.scheduled_date"/></td>
+                                        <td><span t-field="maintenance.completion_date"/></td>
+                                        <td class="text-end">
+                                            <span t-field="maintenance.actual_cost"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-field="maintenance.total_cost"
+                                                  t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted">No maintenance requests found</p>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
