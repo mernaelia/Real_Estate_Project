@@ -56,6 +56,7 @@ class Lease(models.Model):
     )
     next_payment_date = fields.Date(string='Last Reminder date')
     last_reminder_sent = fields.Date(string='Last Reminder Sent', readonly=True)
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
     def active(self):
         """Mark lease as active"""
         for record in self:

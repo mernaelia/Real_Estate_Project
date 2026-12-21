@@ -47,10 +47,16 @@
         'Data/maintenance_mail_data.xml',
         'wizard/bulk_change_lease_state.xml',
         'wizard/bulk_assign_wizard_view.xml',
+        'report/property_report.xml',
+        'report/report.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         
     ],
+
+        'external_dependencies': {
+        'python': ['xlsxwriter'],  # or 'openpyxl'
+    }, 
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',

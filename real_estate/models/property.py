@@ -28,6 +28,7 @@ class Property(models.Model):
     created_date = fields.Date(string='Created Date', default=fields.Date.today, readonly=True)
     available_from = fields.Date(string='Available From')
     deposit_required = fields.Float(string='Security Deposit')
+    currency_id = fields.Many2one('res.currency', string='Currency', default=lambda self: self.env.company.currency_id)
 
     def mark_as_available(self):
         """Mark property as available"""
@@ -131,3 +132,8 @@ class Property(models.Model):
         self.write({
             'available': True,
         })
+
+
+    def action_print_property_summary(self):
+        self.ensure_one()
+        return self.env.ref('real_estate.action_report_property_summary').report_action(self)
