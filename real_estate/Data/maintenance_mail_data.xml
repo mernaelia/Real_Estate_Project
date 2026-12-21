@@ -1,0 +1,35 @@
+<odoo>
+    <!-- Email Template -->
+    <record id="email_template_daily_maintenance" model="mail.template">
+        <field name="name">Daily Maintenance Requests</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="subject">Your Maintenance Requests</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.name"/>,</p>
+                <p>These are the maintenance requests assigned to you:</p>
+                <table border="1" cellpadding="6" style="border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color: #f2f2f2;">
+                            <th>Tenant Name</th>
+                            <th>Date</th>
+                            <th>Issue Type</th>
+                            <th>Phone Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="ctx.get('requests')" t-as="req">
+                            <td><t t-out="req.tenant_id.name or ''"/></td>
+                            <td><t t-out="req.scheduled_date or ''"/></td>
+                            <td><t t-out="req.issue_type or ''"/></td>
+                            <td><t t-out="req.tenant_phone or ''"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </field>
+    </record>
+
+
+</odoo>

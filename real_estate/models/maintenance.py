@@ -90,3 +90,19 @@ class MaintenanceRequest(models.Model):
                 rec.write({
                     'state': 'done',
                 })
+
+    @api.model
+    def _cron_send_daily_maintenance_email(self):
+        """Send each maintenance user a table of his assigned requests"""
+        template = self.env.ref('real_estate.email_template_daily_maintenance')
+        requests = self.search([('assigned_to', '!=', False)])
+        for user in requests.mapped('assigned_to'):
+            if not user.email:
+                continue
+            user_requests = self.search([('assigned_to', '=', user.id)])
+            template.with_context(requests=user_requests).send_mail(user.id, force_send=True)
+            for request in user_requests:
+                request.message_post(
+                    body=_('Email sent to maintenance user %s', user.name),
+                    subtype_xmlid='mail.mt_note',
+                )

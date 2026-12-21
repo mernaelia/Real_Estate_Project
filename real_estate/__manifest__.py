@@ -44,7 +44,9 @@
         'views/portal_maintenance.xml',
         'Data/mail_template_data.xml',
         'Data/lease_automation.xml',
-
+        'Data/maintenance_mail_data.xml',
+        'wizard/bulk_change_lease_state.xml',
+        'wizard/bulk_assign_wizard_view.xml',
         'views/menu.xml',  # Add this line to include the crm_views.xml file
 
         

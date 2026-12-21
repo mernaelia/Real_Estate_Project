@@ -14,6 +14,7 @@
                 <field name="age" optional="show"/>
                 <field name="date_joined" optional="show"/>
                 <field name="active" optional="show"/>
+                <field name="prefered_payment_method_id"/>           
             </tree>
         </field>
     </record>
@@ -68,6 +69,7 @@
                         </group>
                         <group>
                             <field name="active"/>
+                            <field name="prefered_payment_method_id"/>           
                         </group>
                     </group>
                     <notebook>

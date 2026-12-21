@@ -1,6 +1,6 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
-
+from odoo.exceptions import ValidationError
 
 class LeasePayment(models.Model):
     _name = 'lease.payment'
@@ -25,3 +25,18 @@ class LeasePayment(models.Model):
                     raise UserError(_('The payment sequence is not configured.'))
                 vals['name'] = payment_number
         return super().create(vals_list)
+    
+    @api.constrains('payment_method_id', 'lease_id')
+    def _check_payment_method(self):
+        for record in self:
+            preferred = record.lease_id.tenant_id.prefered_payment_method_id
+            if record.payment_method_id and preferred:
+                if record.payment_method_id.id != preferred.id:
+                    raise ValidationError("This is not the prefered method for this tenant")
+
+    @api.constrains('payment_method_id','lease_id')  
+    def _check_payment_method(self):        
+        for record in self:            
+            if record.payment_method_id:                
+                if record.payment_method_id.id != record.lease_id.tenant_id.prefered_payment_method_id.id:                    
+                    raise ValidationError("This is not the prefered method for this tenant")

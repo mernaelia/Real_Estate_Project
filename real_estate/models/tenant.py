@@ -40,7 +40,7 @@ class Tenant(models.Model):
     compute='_compute_lease_count'
     )
     user_id = fields.Many2one('res.users', string='Related User', index=True)
-
+    prefered_payment_method_id = fields.Many2one('payment.methods', string='Prefered Payment Method')
     def get_tenant_name(self):
         for record in self:
             if not self.env.user.has_group('real_estate.group_tenant_manager'):
@@ -49,21 +49,25 @@ class Tenant(models.Model):
                 record.write({'notes': "Active"})
             else:
                 record.write({'notes': record.name })
-
-    @api.model
-    def create(self, vals):
-        birth_date = fields.Date.to_date(vals.get('date_of_birth'))
-        vals['age'] = fields.Date.today().year - birth_date.year
-        email = vals.get('email')
-        if not email  :
-                raise UserError("Email is required")
-        return super(Tenant, self).create(vals)
-
     def write(self, vals):
-        if 'date_of_birth' in vals:
-            birth_date = fields.Date.to_date(vals.get('date_of_birth'))
-            vals['age'] = fields.Date.today().year - birth_date.year
+        if vals.get('date_of_birth'):
+            birth_date = fields.Date.to_date(vals['date_of_birth'])
+            age = fields.Date.today().year - birth_date.year
+            if age < 20:
+                raise ValidationError("Age can't be less than 20")
+            vals['age'] = age
         return super(Tenant, self).write(vals)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('date_of_birth'):
+                birth_date = fields.Date.to_date(vals['date_of_birth'])
+                age = fields.Date.today().year - birth_date.year
+                if age < 20:
+                    raise ValidationError("Age can't be less than 20")
+                vals['age'] = age
+        return super().create(vals_list)
 
     def copy(self, default=None):
         if self.property_type=='villa':
@@ -109,3 +113,17 @@ class Tenant(models.Model):
             action['domain'] = [('id', 'in', self.lease_ids.ids)]
 
         return action
+
+
+
+    
+    _sql_constraints = [
+        ('email_unique', 'UNIQUE(email)', 'Email must be unique! This email is already registered.'),
+        ]
+    
+    @api.constrains('phone','mobile')
+    def _available_from(self):
+        for record in self:
+            if record.phone and record.mobile:
+                if record.phone == record.mobile:
+                    raise ValidationError("Phone number and mobile number cant be the same")

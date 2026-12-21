@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Bulk Change Lease State Wizard View -->
+    <record id="view_lease_bulk_state_wizard_form" model="ir.ui.view">
+        <field name="name">lease.bulk.state.wizard.form</field>
+        <field name="model">real_estate.lease.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Bulk Change Lease State">
+                <group>
+                    <field name="lease_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="state"/>
+                </group>
+                <footer>
+                    <button name="change_state"
+                            string="Apply"
+                            type="object"
+                            class="oe_highlight"/>
+                    <button string="Cancel"
+                            class="btn-secondary"
+                            special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bulk Change Lease State Action -->
+    <record id="action_lease_bulk_change_state" model="ir.actions.act_window">
+        <field name="name">Change Lease State</field>
+        <field name="res_model">real_estate.lease.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_real_estate_lease"/>
+        <field name="binding_view_types">list</field>
+        <field name="context">{'default_lease_ids': [(6, 0, active_ids)]}</field>
+    </record>
+
+</odoo>
