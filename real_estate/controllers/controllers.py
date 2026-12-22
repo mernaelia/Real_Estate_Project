@@ -1,7 +1,7 @@
 from odoo import http
 from odoo.http import request
 from werkzeug.urls import url_quote
-from odoo.addons.portal.controllers.portal import CustomerPortal
+from odoo.addons.portal.controllers.portal import CustomerPortal  # type: ignore
 
 class PropertyController(http.Controller):
     
@@ -214,6 +214,7 @@ class RealEstatePortal(CustomerPortal):
             'payments': payments,
         })
         return request.render('real_estate.portal_my_payments', values)
+        
 
     @http.route(['/my/maintenance', '/my/maintenance/page/<int:page>'], type='http', auth='user', website=True)
     def portal_my_maintenance(self, page=1, **kw):
@@ -225,5 +226,6 @@ class RealEstatePortal(CustomerPortal):
             'maintenance_requests': maintenance_requests,
         })
         return request.render('real_estate.portal_my_maintenance', values)
-
+    
+    
 

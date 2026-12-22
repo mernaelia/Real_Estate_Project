@@ -33,4 +33,15 @@
         <field name="print_report_name">'Lease Financial Report - %s' % (object.name)</field>
     </record>
 
+
+
+        <template id="report_invoice_document_customer_name"
+            inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@name='origin']" position="after">
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.partner_id" name="customer_name">
+                <strong>Customer Name:</strong>
+                <p class="m-0" t-field="o.partner_id.name"/>
+            </div>
+        </xpath>
+    </template>
 </odoo>
