@@ -38,3 +38,7 @@ class TenantController(http.Controller):
             'property_types': property_types,
             'search_filters': kw,
         })
+
+
+
+
