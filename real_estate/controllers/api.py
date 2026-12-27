@@ -4,6 +4,7 @@ from odoo.http import request
 import json
 import hmac
 from functools import wraps
+TOKEN ='f852f5f7f3b8f669f6b428b5fba593de7311a0a0'
 
 class RealEstateAPI(http.Controller):
 
@@ -120,3 +121,87 @@ class ContactController(http.Controller):
             json.dumps(data),
             headers={'Content-Type': 'application/json'},
         )
+
+
+
+    @http.route('/api/tenants/<int:tenant_id>/leases', type='http', auth='none', methods=['GET'], csrf=False)
+    def list_tenant_leases(self, tenant_id):
+        authorization_token = request.httprequest.headers.get('Authorization', '')
+        print(authorization_token)
+        if authorization_token != f'Bearer {TOKEN}':
+            return request.make_json_response({'status': 'error', 'message': 'Unauthorized'}, status=401)
+
+        tenant = request.env['real_estate.tenant'].sudo().browse(tenant_id).exists()
+        if not tenant:
+            return request.make_json_response({
+                'status': 'error', 
+                'message': 'Tenant not found'}, 
+                status=404)
+
+        leases = request.env['real_estate.lease'].sudo().search([('tenant_id', '=', tenant_id)])
+        return request.make_json_response({
+            'status': 'success',
+            'data': [{
+                'id': lease.id,
+                'name': lease.name,
+                'property': lease.property_id.name,
+                'start_date': fields.Date.to_string(lease.start_date),
+                'end_date': fields.Date.to_string(lease.end_date),
+                'monthly_rent': lease.monthly_rent,
+                'state': lease.state,
+            } for lease in leases],
+        })
+
+
+from datetime import datetime
+from odoo import http, fields
+from odoo.http import request
+
+class RealEstateAPI(http.Controller):
+
+    @http.route('/api/leases', type='http', auth='none', methods=['GET'], csrf=False)
+    def list_leases_by_date(self, **kwargs):
+        authorization_token = request.httprequest.headers.get('Authorization', '')
+        if authorization_token != f'Bearer {TOKEN}':
+            return request.make_json_response(
+                {'status': 'error', 'message': 'Unauthorized'},
+                status=401
+            )
+
+        date_from = kwargs.get('from')  
+        date_to = kwargs.get('to')     
+
+        domain = []
+
+        try:
+            if date_from:
+                datetime.strptime(date_from, '%Y-%m-%d')
+                domain.append(('start_date', '>=', date_from))
+            if date_to:
+                datetime.strptime(date_to, '%Y-%m-%d')
+                domain.append(('start_date', '<=', date_to))
+        except ValueError:
+            return request.make_json_response(
+                {
+                    'status': 'error',
+                    'message': 'Invalid date format. Use YYYY-MM-DD.'
+                },
+                status=400
+            )
+
+        leases = request.env['real_estate.lease'].sudo().search(domain)
+
+        return request.make_json_response({
+            'status': 'success',
+            'count': len(leases),
+            'data': [{
+                'id': lease.id,
+                'name': lease.name,
+                'tenant': lease.tenant_id.name,
+                'property': lease.property_id.name,
+                'start_date': fields.Date.to_string(lease.start_date) if lease.start_date else None,
+                'end_date': fields.Date.to_string(lease.end_date) if lease.end_date else None,
+                'monthly_rent': lease.monthly_rent,
+                'state': lease.state,
+            } for lease in leases],
+        })

@@ -28,6 +28,8 @@
             <header>
                 <button name="get_tenant_name" string="Tenant Name" type="object" class="oe_highlight"/>
                 <button name="action_print_tenant_summary" string="Print PDF Report" type="object" class="btn-primary"/>
+                <button name="action_export_excel" string="Download Excel Report" type="object" class="btn-primary"/>
+
             </header>
             
 

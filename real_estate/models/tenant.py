@@ -131,3 +131,11 @@ class Tenant(models.Model):
             if record.phone and record.mobile:
                 if record.phone == record.mobile:
                     raise ValidationError("Phone number and mobile number cant be the same")
+
+
+    def action_export_excel(self):
+        return {
+            'type': 'ir.actions.act_url',
+            'url': f'/real_estate/tenant/excel_export/{self.id}',
+            'target': 'self',
+        }
